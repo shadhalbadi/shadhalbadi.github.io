@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shadha Al Badi — Full-Stack Software Developer</title>
+<meta name="description" content="Shadha Al Badi — Full-Stack Software Developer in Oman. Laravel, PHP, React, Python, SQL. Secure web apps, REST APIs and AI-powered tools.">
+<meta property="og:title" content="Shadha Al Badi — Full-Stack Software Developer">
+<meta property="og:description" content="Laravel · React · Python · SQL. I build secure web apps, REST APIs and AI-powered tools.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #ffffff;
+    --bg-soft: #f6f8fb;
+    --text: #0f172a;
+    --muted: #526077;
+    --line: #e3e8f0;
+    --accent: #0d9488;
+    --accent-soft: #e6f6f4;
+    --navy: #0f1d33;
+    --radius: 14px;
+    --max: 1040px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+    font-size: 17px; line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+  /* nav */
+  header.nav {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(255,255,255,0.92); backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .logo { font-weight: 800; text-decoration: none; letter-spacing: -0.3px; }
+  .logo span { color: var(--accent); }
+  .nav ul { list-style: none; display: flex; gap: 26px; margin: 0; padding: 0; }
+  .nav ul a { text-decoration: none; color: var(--muted); font-size: 15px; font-weight: 500; }
+  .nav ul a:hover { color: var(--text); }
+
+  /* hero */
+  .hero { padding: 96px 0 72px; }
+  .eyebrow {
+    display: inline-block; font-size: 13px; font-weight: 700; letter-spacing: 2.5px;
+    text-transform: uppercase; color: var(--accent);
+  }
+  .hero h1 { font-size: 52px; line-height: 1.1; letter-spacing: -1.2px; margin: 14px 0 18px; max-width: 820px; }
+  .hero p.lead { font-size: 20px; color: var(--muted); max-width: 680px; margin: 0 0 30px; }
+  .status {
+    display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600;
+    color: var(--accent); background: var(--accent-soft); padding: 6px 14px; border-radius: 999px;
+    margin-bottom: 26px;
+  }
+  .status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+  .btns { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+    font-weight: 600; font-size: 15px; padding: 12px 20px; border-radius: 10px;
+    border: 1.5px solid var(--line); background: #fff; transition: border-color .15s, transform .15s;
+  }
+  .btn:hover { border-color: var(--text); transform: translateY(-1px); }
+  .btn.primary { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .btn svg { width: 18px; height: 18px; }
+
+  /* sections */
+  section { padding: 72px 0; }
+  section.soft { background: var(--bg-soft); }
+  h2 { font-size: 32px; letter-spacing: -0.6px; margin: 8px 0 32px; }
+
+  /* skills */
+  .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .skill-card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; }
+  .skill-card h3 { font-size: 15px; margin: 0 0 12px; color: var(--muted); font-weight: 600; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag {
+    font-size: 14px; font-weight: 500; padding: 4px 11px; border-radius: 999px;
+    background: var(--bg-soft); border: 1px solid var(--line);
+  }
+
+  /* projects */
+  .projects { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
+  .project {
+    background: #fff; border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 26px; display: flex; flex-direction: column;
+  }
+  .project.featured { grid-column: 1 / -1; border-color: #bfe6e1; background: linear-gradient(180deg, #f4fbfa, #fff 60%); }
+  .project .kind { font-size: 12px; font-weight: 700; letter-spacing: 1.8px; text-transform: uppercase; color: var(--accent); }
+  .project h3 { font-size: 22px; margin: 6px 0 4px; letter-spacing: -0.3px; }
+  .project .ar { font-size: 15px; color: var(--muted); margin-bottom: 10px; }
+  .project p { margin: 0 0 14px; color: #334155; }
+  .project ul { margin: 0 0 16px; padding-left: 20px; color: #334155; }
+  .project ul li { margin-bottom: 4px; }
+  .project .tags { margin-top: auto; }
+  .links { display: flex; gap: 16px; margin-top: 16px; }
+  .links a { font-size: 15px; font-weight: 600; color: var(--accent); text-decoration: none; }
+  .links a:hover { text-decoration: underline; }
+  .note { font-size: 14px; color: var(--muted); font-style: italic; margin-top: 14px; }
+
+  /* timeline */
+  .timeline { border-left: 2px solid var(--line); margin-left: 6px; }
+  .item { position: relative; padding: 0 0 34px 28px; }
+  .item:last-child { padding-bottom: 0; }
+  .item::before {
+    content: ""; position: absolute; left: -8px; top: 7px; width: 14px; height: 14px;
+    border-radius: 50%; background: #fff; border: 3px solid var(--accent);
+  }
+  .item .when { font-size: 14px; color: var(--muted); font-weight: 500; }
+  .item h3 { margin: 2px 0 2px; font-size: 19px; }
+  .item .org { color: var(--muted); font-size: 15px; margin-bottom: 8px; }
+  .item ul { margin: 0; padding-left: 20px; color: #334155; }
+
+  /* certs */
+  .certs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .cert { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
+  .cert h3 { margin: 0; font-size: 17px; }
+  .cert div { color: var(--muted); font-size: 15px; }
+  .cert a { color: var(--accent); font-weight: 600; font-size: 14px; text-decoration: none; }
+
+  /* contact */
+  .contact { text-align: center; }
+  .contact p { color: var(--muted); max-width: 560px; margin: 0 auto 26px; font-size: 18px; }
+  .contact .btns { justify-content: center; }
+  footer { border-top: 1px solid var(--line); padding: 26px 0; text-align: center; color: var(--muted); font-size: 14px; }
+
+  @media (max-width: 820px) {
+    .nav ul { display: none; }
+    .hero { padding: 60px 0 48px; }
+    .hero h1 { font-size: 36px; letter-spacing: -0.6px; }
+    .hero p.lead { font-size: 18px; }
+    section { padding: 56px 0; }
+    h2 { font-size: 27px; }
+    .skills, .projects, .certs { grid-template-columns: 1fr; }
+    .wrap { padding: 0 16px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top">Shadha<span>.</span></a>
+    <ul>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap">
+      <div class="status">Open to Software Engineer roles in Oman</div><br>
+      <span class="eyebrow">Shadha Al Badi · Full-Stack Software Developer</span>
+      <h1>I build secure web apps, REST APIs and AI-powered tools.</h1>
+      <p class="lead">Software developer at Frontech in Muscat, working end to end — from Laravel APIs and database design to React front ends — with a focus on security and practical AI.</p>
+      <div class="btns">
+        <a class="btn primary" href="#projects">View my projects</a>
+        <a class="btn" href="https://github.com/shadhalbadi" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0C17.3 4.7 18.3 5 18.3 5c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 23.5 12C23.5 5.7 18.3.5 12 .5Z"/></svg>
+          GitHub
+        </a>
+        <a class="btn" href="https://www.linkedin.com/in/shadha-al-badi-8718b0279/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2ZM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2ZM7.1 20.5H3.5V9h3.6v11.5ZM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0Z"/></svg>
+          LinkedIn
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="soft">
+    <div class="wrap">
+      <span class="eyebrow">Selected work</span>
+      <h2>Projects</h2>
+      <div class="projects">
+
+        <article class="project featured">
+          <span class="kind">Professional · Frontech</span>
+          <h3>Enterprise platforms &amp; AI tooling</h3>
+          <p>At Frontech I build and maintain production systems for enterprise clients, including a shareholder-meeting platform used for AGM/eAGM online voting.</p>
+          <ul>
+            <li>Core voting, user-management, role-based permission and workflow features</li>
+            <li>REST APIs, database migrations, authentication and access control in Laravel</li>
+            <li>Security reviews: finding and fixing vulnerabilities through source-code analysis</li>
+            <li>AI-powered tools for pull-request analysis, risk scoring and document processing</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">Laravel</span><span class="tag">PHP</span><span class="tag">React</span>
+            <span class="tag">SQL</span><span class="tag">REST APIs</span><span class="tag">AI</span>
+          </div>
+          <div class="note">Client work — code and screenshots are confidential.</div>
+        </article>
+
+        <article class="project">
+          <span class="kind">AI · Full-stack</span>
+          <h3>Baseerah</h3>
+          <div class="ar">بصيرة — insight</div>
+          <p>AI-powered utility-bill intelligence for water and electricity. Upload a bill and Baseerah extracts the data, spots unusual consumption, flags likely leaks and suggests savings — aligned with Oman Vision 2040.</p>
+          <ul>
+            <li>OCR for Arabic/English bills (image &amp; PDF) with Claude-assisted parsing</li>
+            <li>Anomaly detection against the user's own history</li>
+            <li>Bilingual React front end, FastAPI back end, JWT auth</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">React</span>
+            <span class="tag">TypeScript</span><span class="tag">Claude API</span><span class="tag">Tesseract</span>
+          </div>
+          <div class="links">
+            <a href="https://github.com/shadhalbadi/Baseerah" target="_blank" rel="noopener">Code →</a>
+          </div>
+        </article>
+
+        <article class="project">
+          <span class="kind">Full-stack</span>
+          <h3>CarPass Oman</h3>
+          <div class="ar">Car import platform for the Gulf</div>
+          <p>A car-import aggregator for Oman: paste a listing link and get the full landed cost in OMR, compare against local prices, and track the shipment to port.</p>
+          <ul>
+            <li>Landed-cost calculator with import-vs-local verdict</li>
+            <li>Multi-source listing search, saved searches and alerts</li>
+            <li>Shipment tracking, clearing-agent desk and document vault with roles</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">FastAPI</span><span class="tag">SQLAlchemy</span><span class="tag">Celery</span>
+            <span class="tag">Next.js</span><span class="tag">Tailwind</span><span class="tag">Arabic RTL</span>
+          </div>
+          <div class="links">
+            <a href="https://github.com/shadhalbadi/carpass" target="_blank" rel="noopener">Code →</a>
+          </div>
+        </article>
+
+        <article class="project">
+          <span class="kind">Front end · UI</span>
+          <h3>EduMentor AI — Student Portal</h3>
+          <div class="ar">بوابة الطالب</div>
+          <p>An Arabic (RTL) student portal built from a Figma design: dashboard, courses, interactive guide, AI assistant, activity log and badges — with loading and empty states on every page.</p>
+          <div class="tags">
+            <span class="tag">React 19</span><span class="tag">TypeScript</span><span class="tag">Vite</span>
+            <span class="tag">Tailwind CSS</span><span class="tag">i18n</span>
+          </div>
+          <div class="links">
+            <a href="https://student-portal-eight-pi.vercel.app" target="_blank" rel="noopener">Live demo →</a>
+            <a href="https://github.com/shadhalbadi/Student-Portal" target="_blank" rel="noopener">Code →</a>
+          </div>
+        </article>
+
+        <article class="project">
+          <span class="kind">Hackathon</span>
+          <h3>GovThon</h3>
+          <div class="ar">Ministry of Transport, Communications &amp; IT</div>
+          <p>Took part in GovThon, a government innovation hackathon run by the Ministry of Transport, Communications and Information Technology. Worked in a team to turn a real public-sector challenge into a practical solution under time pressure.</p>
+          <div class="tags">
+            <span class="tag">Teamwork</span><span class="tag">Problem solving</span><span class="tag">Prototyping</span>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="wrap">
+      <span class="eyebrow">Where I've worked</span>
+      <h2>Experience</h2>
+      <div class="timeline">
+        <div class="item">
+          <div class="when">Feb 2026 — Present</div>
+          <h3>Software Developer</h3>
+          <div class="org">Frontech · Muscat</div>
+          <ul>
+            <li>Build enterprise web applications with Laravel, PHP, React and SQL</li>
+            <li>Develop the AGM/eAGM shareholder-meeting platform: voting, permissions, workflows</li>
+            <li>Fix security vulnerabilities through code review and build AI tools for PR and risk analysis</li>
+          </ul>
+        </div>
+        <div class="item">
+          <div class="when">Jun 2025 — Aug 2025</div>
+          <h3>Technical Support Intern</h3>
+          <div class="org">Ministry of Transport, Communications and Information Technology</div>
+          <ul><li>Supported digital services and staff in the Technical Support Department</li></ul>
+        </div>
+        <div class="item">
+          <div class="when">Jul 2025</div>
+          <h3>Software Engineering Trainee</h3>
+          <div class="org">Supreme Judicial Council</div>
+          <ul><li>Rotated through Data Analysis, Programming &amp; Systems Analysis and Networking; supported staff on the Tawtheeq notary platform</li></ul>
+        </div>
+        <div class="item">
+          <div class="when">Jul 2024 — Sep 2024</div>
+          <h3>Software Development Intern</h3>
+          <div class="org">Muscat College</div>
+          <ul><li>Worked on software development and database projects</li></ul>
+        </div>
+        <div class="item">
+          <div class="when">2021 — 2026</div>
+          <h3>BSc Software Engineering</h3>
+          <div class="org">University of Technology and Applied Sciences (UTAS), Muscat</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="soft">
+    <div class="wrap">
+      <span class="eyebrow">Toolbox</span>
+      <h2>Skills</h2>
+      <div class="skills">
+        <div class="skill-card">
+          <h3>Back end</h3>
+          <div class="tags">
+            <span class="tag">Laravel</span><span class="tag">PHP</span><span class="tag">Python</span>
+            <span class="tag">FastAPI</span><span class="tag">REST APIs</span><span class="tag">Auth &amp; RBAC</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <h3>Front end</h3>
+          <div class="tags">
+            <span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">JavaScript</span>
+            <span class="tag">Next.js</span><span class="tag">Tailwind CSS</span><span class="tag">Arabic RTL</span>
+          </div>
+        </div>
+        <div class="skill-card">
+          <h3>Data, security &amp; AI</h3>
+          <div class="tags">
+            <span class="tag">SQL / MySQL</span><span class="tag">Database design</span><span class="tag">Code review</span>
+            <span class="tag">App security</span><span class="tag">Generative AI</span><span class="tag">Git</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CERTIFICATIONS -->
+  <section id="certs">
+    <div class="wrap">
+      <span class="eyebrow">Always learning</span>
+      <h2>Certifications &amp; training</h2>
+      <div class="certs">
+        <div class="cert">
+          <h3>Claude Code 101</h3>
+          <div>Anthropic · 2026</div>
+          <a href="https://verify.skilljar.com/c/jdtav2359n52" target="_blank" rel="noopener">Verify →</a>
+        </div>
+        <div class="cert">
+          <h3>AI Fluency: Framework &amp; Foundations</h3>
+          <div>Anthropic · 2026</div>
+          <a href="https://verify.skilljar.com/c/3o2bnfk78qiz" target="_blank" rel="noopener">Verify →</a>
+        </div>
+        <div class="cert">
+          <h3>Generative AI Foundations</h3>
+          <div>Pearson · 2026</div>
+        </div>
+        <div class="cert">
+          <h3>Generative AI with ComfyUI</h3>
+          <div>UTAS × Creativity Fourth · Hands-on training in AI image &amp; video workflows</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="soft contact">
+    <div class="wrap">
+      <span class="eyebrow">Let's talk</span>
+      <h2>Contact</h2>
+      <p>I'm open to Software Engineer and Full-Stack Developer roles in Oman. The quickest way to reach me is email or LinkedIn.</p>
+      <div class="btns">
+        <a class="btn primary" href="mailto:shadha.albadii@gmail.com">shadha.albadii@gmail.com</a>
+        <a class="btn" href="https://www.linkedin.com/in/shadha-al-badi-8718b0279/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/shadhalbadi" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Shadha Al Badi · Muscat, Oman</div>
+</footer>
+
+</body>
+</html>
